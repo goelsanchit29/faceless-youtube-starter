@@ -12,9 +12,9 @@ Paths below are relative to the repo root. `ENGINE=.claude/skills/born-verse-sty
 - `engine/web/core.js`: canvas, palette `C`, paint helpers, `group()` layers with drop shadow, `popIn()`, camera, overlays (watermark, location tag, `chip`, `nameChip`, `bubble`, `redX`, `starburst`), `cue()` for narration timing.
 - `engine/web/sets.js`: `ROOM` (bedroom), `CLASS` (classroom), `WOOD` (lit wood table for props), `DESK` (green blotter), `NIGHT` (street at night), `chapterCard()`.
 - `engine/web/chars.js`: `bust()` characters (hair: classic, peak, spiky, bob, bun, twin, buzz, bald; glasses; skin light/tan/fair; brows/eyes/mouth expressions; blink; `look`; `lines` for older faces).
-- `engine/web/props.js`: beaker, atom, palette, roundGlasses, polaroid, stringLine, namingScroll, brushArm, clipboard, testSheet, bill, fire, robotHead.
+- `engine/web/props.js`: beaker, atom, palette, roundGlasses, polaroid, stringLine, namingScroll, brushArm, clipboard, testSheet, bill, fire, robotHead, bulb(glow), numberCard(big, sub), notebook(glow).
 - `engine/make.sh`: the whole build. `engine/tools/render.js` renders stills or shots. `engine/tools/tts.py`: the free voice.
-- `template/`: a starter project. `examples/edison-30s/` (repo root): a complete 25-second example to copy from, including a custom `bulb()` prop and a `numberCard()`.
+- `template/`: a starter project. `examples/edison-30s/` and `examples/curie-20s/` (repo root): two complete examples to copy from.
 
 ## Workflow
 1. **Project.** Make `videos/<short-name>/` and copy `template/web` into it. Write the script into `videos/<short-name>/script.txt`, **one sentence per line**. (If the user recorded their own voice, put it in `audio/narration.mp3` instead.)

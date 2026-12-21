@@ -173,3 +173,41 @@ function robotHead(s = 1) {
   rect(-28, 22, 56, 12, '#e8eef2', 3, 4); ell(-92, -14, 12, 22, '#7f95a6', 4); ell(92, -14, 12, 22, '#7f95a6', 4);
   ctx.restore();
 }
+
+// light bulb prop (~260 x 420, origin = centre of the glass). glow 0..1
+function bulb(glow = 0) {
+  if (glow > 0) {
+    const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 330);
+    g.addColorStop(0, `rgba(255,226,120,${.75 * glow})`); g.addColorStop(1, 'rgba(255,226,120,0)');
+    ctx.fillStyle = g; ctx.fillRect(-340, -340, 680, 680);
+  }
+  P(); ctx.moveTo(-62, 120); ctx.bezierCurveTo(-70, 70, -130, 40, -130, -30); ctx.arc(0, -30, 130, Math.PI, 0);
+  ctx.bezierCurveTo(130, 40, 70, 70, 62, 120); ctx.closePath();
+  paint(glow > .5 ? '#fff3c4' : '#dfe8ec');
+  P(); ctx.moveTo(40, -110); ctx.quadraticCurveTo(95, -80, 100, -20); paint(null, 6, 'rgba(255,255,255,.8)');
+  ctx.strokeStyle = glow > .5 ? '#e08a1e' : '#6b7075'; ctx.lineWidth = 5; P();
+  ctx.moveTo(-22, 110); ctx.lineTo(-22, 10); ctx.lineTo(-11, -12); ctx.lineTo(0, 10); ctx.lineTo(11, -12); ctx.lineTo(22, 10); ctx.lineTo(22, 110); ctx.stroke();
+  for (let i = 0; i < 3; i++) rect(-66, 120 + i * 34, 132, 34, i % 2 ? '#8e9499' : '#a7abae', LW, 6);
+  poly([[-44, 222], [44, 222], [24, 256], [-24, 256]], '#4b4f54');
+}
+
+// one big number on a navy card (~660 x 340): numberCard('1,093', 'U.S. PATENTS')
+function numberCard(str, sub) {
+  rect(-330, -170, 660, 340, C.navy, LW, 14);
+  text(str, 0, -20, { size: 170, weight: 700, ls: 4, color: C.yellow });
+  text(sub, 0, 110, { size: 40, weight: 600, ls: 4, color: '#f2efe8' });
+}
+
+// open notebook with an optional soft glow (~440 x 300), glow 0..1
+function notebook(glow = 0) {
+  if (glow > 0) {
+    const g = ctx.createRadialGradient(0, 0, 40, 0, 0, 380);
+    g.addColorStop(0, `rgba(140,255,150,${.55 * glow})`); g.addColorStop(1, 'rgba(140,255,150,0)');
+    ctx.fillStyle = g; ctx.fillRect(-400, -400, 800, 800);
+  }
+  rect(-220, -150, 440, 300, '#6b3d2a', LW, 10);
+  rect(-205, -138, 200, 276, '#f3efe3', 3, 4); rect(5, -138, 200, 276, '#f3efe3', 3, 4);
+  for (let i = 0; i < 8; i++) { line(-185, -105 + i * 30, -25, -105 + i * 30, 2, '#9aa3ad'); line(25, -105 + i * 30, 185, -105 + i * 30, 2, '#9aa3ad'); }
+  ell(105, 40, 38, 38, null, 3, 0);
+}
+

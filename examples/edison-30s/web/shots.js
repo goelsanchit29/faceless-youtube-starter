@@ -10,28 +10,6 @@ const c = cue;
 const SHOTS = [];
 const shot = (start, end, s) => SHOTS.push({ start, end, ...s });
 
-// light bulb prop (~260 x 420, origin = centre of the glass). glow 0..1
-function bulb(glow = 0) {
-  if (glow > 0) {
-    const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 330);
-    g.addColorStop(0, `rgba(255,226,120,${.75 * glow})`); g.addColorStop(1, 'rgba(255,226,120,0)');
-    ctx.fillStyle = g; ctx.fillRect(-340, -340, 680, 680);
-  }
-  P(); ctx.moveTo(-62, 120); ctx.bezierCurveTo(-70, 70, -130, 40, -130, -30); ctx.arc(0, -30, 130, Math.PI, 0);
-  ctx.bezierCurveTo(130, 40, 70, 70, 62, 120); ctx.closePath();
-  paint(glow > .5 ? '#fff3c4' : '#dfe8ec');
-  P(); ctx.moveTo(40, -110); ctx.quadraticCurveTo(95, -80, 100, -20); paint(null, 6, 'rgba(255,255,255,.8)');
-  ctx.strokeStyle = glow > .5 ? '#e08a1e' : '#6b7075'; ctx.lineWidth = 5; P();
-  ctx.moveTo(-22, 110); ctx.lineTo(-22, 10); ctx.lineTo(-11, -12); ctx.lineTo(0, 10); ctx.lineTo(11, -12); ctx.lineTo(22, 10); ctx.lineTo(22, 110); ctx.stroke();
-  for (let i = 0; i < 3; i++) rect(-66, 120 + i * 34, 132, 34, i % 2 ? '#8e9499' : '#a7abae', LW, 6);
-  poly([[-44, 222], [44, 222], [24, 256], [-24, 256]], '#4b4f54');
-}
-// one big number on a navy card
-function numberCard(str, sub) {
-  rect(-330, -170, 660, 340, C.navy, LW, 14);
-  text(str, 0, -20, { size: 170, weight: 700, ls: 4, color: C.yellow });
-  text(sub, 0, 110, { size: 40, weight: 600, ls: 4, color: '#f2efe8' });
-}
 
 // 1. "If you were born as Thomas Edison, your teacher would call your brain addled."
 const e1 = c('you would leave') - .05;

@@ -6,7 +6,7 @@ The videos are drawn entirely in code in the **Born Verse** story style, so ther
 
 ![preview](samples/preview.jpg)
 
-**Example (25 s):** [samples/Example - What If You Were Born as Thomas Edison.mp4](samples/)
+**Examples:** [Thomas Edison (25 s)](samples/) and [Marie Curie (22 s)](samples/), each made with this repo alone. Their projects are in `examples/` to copy from.
 
 ---
 
@@ -55,7 +55,7 @@ CLAUDE.md                          tells Claude how this repo works
 .claude/skills/faceless-research/  niche, topic, script and packaging method + playbooks
 .claude/skills/retention-story/    keeping viewers to the end
 .claude/skills/born-verse-style/   the animation engine, style guide and starter project
-examples/edison-30s/               a complete example project
+examples/                          two complete example projects (Edison, Marie Curie)
 worksheets/                        Strategy Sheet, Topic Finder Sheet
 third-party/claude-animation-skills/  free voice, word timer and renderer (MIT licence)
 videos/                            your videos go here
