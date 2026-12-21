@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.venv/
+third-party/claude-animation-skills/kit/models/
+__pycache__/
+# build files inside video projects
+**/seg/
+**/stills/
+**/silent.mp4
+**/web/engine
+examples/edison-30s/*.mp4
+# your own videos stay on your computer
+videos/*
+!videos/README.md
+plan/
