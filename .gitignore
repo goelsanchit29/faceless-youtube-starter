@@ -1,7 +1,7 @@
 .DS_Store
-node_modules/
-.venv/
-third-party/claude-animation-skills/kit/models/
+node_modules
+.venv
+third-party/claude-animation-skills/kit/models
 __pycache__/
 # build files inside video projects
 **/seg/
